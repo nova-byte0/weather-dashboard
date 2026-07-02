@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  weather-dashboard:
+    build: .
+    container_name: weather-dashboard
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - TZ=America/Indiana/Indianapolis
+    env_file:
+      - .env
+    volumes:
+      # Optional: Mount for easier development
+      - ./public:/app/public:ro
+    networks:
+      - pi-network
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/health', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # Pi-hole service (we'll set this up next)
+  pihole:
+    image: pihole/pihole:latest
+    container_name: pihole
+    restart: unless-stopped
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+      - "67:67/udp"
+      - "80:80/tcp"
+    environment:
+      TZ: 'America/Indiana/Indianapolis'
+      WEBPASSWORD: 'changeme'  # Change this!
+      DNSMASQ_LISTENING: 'all'
+    volumes:
+      - pihole-config:/etc/pihole
+      - pihole-dnsmasq:/etc/dnsmasq.d
+    networks:
+      - pi-network
+    cap_add:
+      - NET_ADMIN
+    dns:
+      - 127.0.0.1
+      - 1.1.1.1
+
+networks:
+  pi-network:
+    driver: bridge
+
+volumes:
+  pihole-config:
+  pihole-dnsmasq:

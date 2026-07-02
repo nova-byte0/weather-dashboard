@@ -1,0 +1,10 @@
+node_modules/
+.env
+*.log
+.DS_Store
+
+# Internal working notes (not published)
+00-READ-ME-FIRST.txt
+START_HERE.md
+PROJECT_SUMMARY.md
+setup.sh~

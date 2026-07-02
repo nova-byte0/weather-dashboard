@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indianapolis Weather Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header Section -->
+        <header class="dashboard-header">
+            <div class="location-info">
+                <h1 id="location-name">Indianapolis</h1>
+                <p id="local-time">Loading...</p>
+            </div>
+            <div class="refresh-info">
+                <button id="refresh-btn" class="refresh-btn" title="Refresh weather data">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+                    </svg>
+                </button>
+                <span id="last-updated">Updated: --</span>
+            </div>
+        </header>
+
+        <!-- Weather Alerts -->
+        <div id="alerts-container" class="alerts-container" style="display: none;">
+            <!-- Alerts will be inserted here -->
+        </div>
+
+        <!-- Main Current Weather Section -->
+        <section class="current-weather">
+            <div class="current-main">
+                <div class="current-temp">
+                    <img id="current-icon" src="" alt="Weather icon" class="weather-icon-large">
+                    <div class="temp-display">
+                        <span id="current-temp" class="temp-value">--</span>
+                        <span class="temp-unit">°F</span>
+                    </div>
+                </div>
+                <div class="current-details">
+                    <h2 id="current-condition">--</h2>
+                    <p class="feels-like">Feels like <span id="feels-like">--</span>°F</p>
+                </div>
+            </div>
+            
+            <div class="current-stats">
+                <div class="stat-item">
+                    <div class="stat-icon">💧</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Humidity</span>
+                        <span class="stat-value" id="humidity">--%</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">💨</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Wind</span>
+                        <span class="stat-value" id="wind">-- mph</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">🌡️</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Pressure</span>
+                        <span class="stat-value" id="pressure">-- in</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">☀️</div>
+                    <div class="stat-info">
+                        <span class="stat-label">UV Index</span>
+                        <span class="stat-value" id="uv">--</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">👁️</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Visibility</span>
+                        <span class="stat-value" id="visibility">-- mi</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">🌧️</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Precipitation</span>
+                        <span class="stat-value" id="precip">-- in</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activity Recommendations -->
+        <section class="activities-section">
+            <h2 class="section-title">🏃 Today's Activity Recommendations</h2>
+            <div class="activities-grid" id="activities-grid">
+                <!-- Activity cards will be inserted here -->
+            </div>
+        </section>
+
+        <!-- 7-Day Forecast -->
+        <section class="forecast-section">
+            <h2 class="section-title">📅 7-Day Forecast</h2>
+            <div class="forecast-grid" id="forecast-grid">
+                <!-- Forecast cards will be inserted here -->
+            </div>
+        </section>
+
+        <!-- Gardening Section -->
+        <section class="gardening-section">
+            <h2 class="section-title">🌱 Gardening & Growing Conditions</h2>
+            
+            <!-- Soil Conditions -->
+            <div class="gardening-panel">
+                <h3 class="panel-title">🌍 Soil Conditions</h3>
+                <div class="gardening-grid">
+                    <div class="garden-card">
+                        <div class="garden-label">Temperature</div>
+                        <div class="garden-value" id="soil-temp">--°F</div>
+                    </div>
+                    <div class="garden-card">
+                        <div class="garden-label">Moisture Level</div>
+                        <div class="garden-value" id="soil-moisture">--</div>
+                    </div>
+                    <div class="garden-card full-width">
+                        <div class="garden-label">Status</div>
+                        <div class="garden-value" id="soil-status">--</div>
+                    </div>
+                    <div class="garden-card full-width highlight">
+                        <div class="garden-label">💡 Recommendation</div>
+                        <div class="garden-value" id="soil-recommendation">--</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Planting Conditions -->
+            <div class="gardening-panel">
+                <h3 class="panel-title">🌾 Planting Conditions</h3>
+                <div class="gardening-grid">
+                    <div class="garden-card">
+                        <div class="garden-label">Frost Status</div>
+                        <div class="garden-value small" id="frost-status">--</div>
+                    </div>
+                    <div class="garden-card">
+                        <div class="garden-label">Planting Readiness</div>
+                        <div class="garden-value" id="planting-readiness">--</div>
+                    </div>
+                    <div class="garden-card">
+                        <div class="garden-label">Warm Season Crops</div>
+                        <div class="garden-value" id="warm-season">--</div>
+                    </div>
+                    <div class="garden-card">
+                        <div class="garden-label">Cool Season Crops</div>
+                        <div class="garden-value" id="cool-season">--</div>
+                    </div>
+                    <div class="garden-card full-width highlight">
+                        <div class="garden-label">🌱 What to Plant Now</div>
+                        <div class="garden-value" id="planting-recommendations">--</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Maintenance Tasks -->
+            <div class="gardening-panel">
+                <h3 class="panel-title">🛠️ Maintenance & Care</h3>
+                <div class="maintenance-grid">
+                    <div class="maintenance-card">
+                        <div class="maintenance-icon">💧</div>
+                        <h4>Watering</h4>
+                        <div class="priority-badge" id="watering-priority">--</div>
+                        <p id="watering-frequency">--</p>
+                        <small id="watering-reason">--</small>
+                    </div>
+                    <div class="maintenance-card">
+                        <div class="maintenance-icon">✂️</div>
+                        <h4>Mowing</h4>
+                        <div class="status-badge" id="mowing-status">--</div>
+                        <p id="mowing-reason">--</p>
+                        <small id="mowing-timing">--</small>
+                    </div>
+                    <div class="maintenance-card">
+                        <div class="maintenance-icon">🌿</div>
+                        <h4>Weeding</h4>
+                        <div class="priority-badge" id="weeding-priority">--</div>
+                        <p id="weeding-reason">--</p>
+                        <small id="weeding-tip">--</small>
+                    </div>
+                    <div class="maintenance-card">
+                        <div class="maintenance-icon">🌾</div>
+                        <h4>Fertilizing</h4>
+                        <div class="status-badge" id="fertilizing-status">--</div>
+                        <p id="fertilizing-reason">--</p>
+                        <small id="fertilizing-action">--</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pest Activity -->
+            <div class="gardening-panel">
+                <h3 class="panel-title">🦟 Pest Activity</h3>
+                <div class="pest-grid">
+                    <div class="pest-card">
+                        <h4>🦟 Mosquitoes</h4>
+                        <div class="risk-badge" id="mosquito-level">--</div>
+                        <p id="mosquito-advice">--</p>
+                        <small id="mosquito-prevention">--</small>
+                    </div>
+                    <div class="pest-card">
+                        <h4>🐛 Aphids</h4>
+                        <div class="risk-badge" id="aphid-level">--</div>
+                        <p id="aphid-warning">--</p>
+                        <small id="aphid-action">--</small>
+                    </div>
+                    <div class="pest-card">
+                        <h4>🐌 Slugs</h4>
+                        <div class="risk-badge" id="slug-level">--</div>
+                        <p id="slug-warning">--</p>
+                        <small id="slug-action">--</small>
+                    </div>
+                    <div class="pest-card full-width">
+                        <h4>🔍 General Pest Pressure</h4>
+                        <p id="general-pest-pressure">--</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Disease Risk -->
+            <div class="gardening-panel">
+                <h3 class="panel-title">🦠 Disease Risk & Prevention</h3>
+                <div class="disease-grid">
+                    <div class="disease-card">
+                        <h4>Fungal Risk</h4>
+                        <div class="risk-badge" id="fungal-level">--</div>
+                        <p id="fungal-types">--</p>
+                        <small id="fungal-prevention">--</small>
+                    </div>
+                    <div class="disease-card">
+                        <h4>Mildew Risk</h4>
+                        <p id="mildew-risk">--</p>
+                    </div>
+                    <div class="disease-card">
+                        <h4>Blight Risk</h4>
+                        <div class="risk-badge" id="blight-level">--</div>
+                        <p id="blight-concern">--</p>
+                        <small id="blight-action">--</small>
+                    </div>
+                    <div class="disease-card full-width">
+                        <h4>🛡️ Prevention Tips</h4>
+                        <ul id="prevention-tips" class="prevention-list">
+                            <!-- Tips will be inserted here -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Growing Forecast -->
+            <div class="gardening-panel">
+                <h3 class="panel-title">📊 Growing Forecast</h3>
+                <div class="forecast-details">
+                    <div class="forecast-item">
+                        <div class="forecast-label">Rain Forecast (Next 3 Days)</div>
+                        <div class="forecast-value" id="rain-forecast">--</div>
+                    </div>
+                    <div class="forecast-item">
+                        <div class="forecast-label">Growing Degree Days (Week)</div>
+                        <div class="forecast-value" id="growing-degrees">--</div>
+                    </div>
+                    <div class="forecast-item full-width">
+                        <div class="forecast-label">Week Outlook</div>
+                        <div class="forecast-value" id="week-outlook">--</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <p>Indianapolis Weather Dashboard • Data updates every 10 minutes</p>
+            <p><small>Powered by WeatherAPI.com</small></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
