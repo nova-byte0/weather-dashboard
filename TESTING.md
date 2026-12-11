@@ -32,7 +32,7 @@ Expected output:
 Test your API key directly:
 ```bash
 # Replace YOUR_KEY_HERE with your actual API key
-curl "http://api.weatherapi.com/v1/current.json?key=YOUR_KEY_HERE&q=46268"
+curl "http://api.weatherapi.com/v1/current.json?key=YOUR_KEY_HERE&q=YOUR_ZIP"
 ```
 
 - [ ] Returns JSON data (not an error)

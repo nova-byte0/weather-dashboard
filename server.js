@@ -675,11 +675,11 @@ app.get('/api/weather', async (req, res) => {
 
     // Fetch from Weather API
     const apiKey = process.env.WEATHER_API_KEY;
-    const zipCode = process.env.ZIP_CODE || '46268';
+    const zipCode = process.env.ZIP_CODE;
     
-    if (!apiKey) {
+    if (!apiKey || !zipCode) {
       return res.status(500).json({ 
-        error: 'Weather API key not configured. Please add WEATHER_API_KEY to .env file' 
+        error: 'Weather API not configured. Please add WEATHER_API_KEY and ZIP_CODE to .env file' 
       });
     }
 

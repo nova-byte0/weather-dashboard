@@ -1,6 +1,6 @@
 # Indianapolis Weather Dashboard & Pi-hole Setup
 
-A comprehensive weather dashboard for Indianapolis (46268) with rich activity recommendations and detailed gardening information, designed to run on a Raspberry Pi 4 alongside Pi-hole.
+A comprehensive weather dashboard for Indianapolis with rich activity recommendations and detailed gardening information, designed to run on a Raspberry Pi 4 alongside Pi-hole.
 
 ## Features
 
@@ -110,7 +110,7 @@ nano .env
 ```bash
 # Get your FREE API key from: https://www.weatherapi.com/signup.aspx
 WEATHER_API_KEY=your_actual_api_key_here
-ZIP_CODE=46268
+ZIP_CODE=your_zip_code
 CITY=Indianapolis
 PORT=3000
 CACHE_DURATION=600
@@ -341,7 +341,7 @@ sudo systemctl enable docker
 
 4. **Test API manually**:
    ```bash
-   curl "http://api.weatherapi.com/v1/current.json?key=YOUR_KEY&q=46268"
+   curl "http://api.weatherapi.com/v1/current.json?key=YOUR_KEY&q=YOUR_ZIP"
    ```
 
 ### Pi-hole Not Blocking Ads
@@ -456,4 +456,4 @@ For issues with:
 
 ## Credits
 
-Built for Indianapolis (46268) weather monitoring and gardening insights. Designed to run 24/7 on a Raspberry Pi 4 with a wall-mounted display.
+Built for Indianapolis weather monitoring and gardening insights. Designed to run 24/7 on a Raspberry Pi 4 with a wall-mounted display.

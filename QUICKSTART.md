@@ -28,7 +28,7 @@ You can test the weather dashboard on your Windows PC before setting up your Ras
    Add your API key:
    ```
    WEATHER_API_KEY=your_actual_api_key_here
-   ZIP_CODE=46268
+   ZIP_CODE=your_zip_code
    CITY=Indianapolis
    PORT=3000
    CACHE_DURATION=600
@@ -183,7 +183,7 @@ Once files are on your Pi:
 ### "Cannot connect to Weather API"
 - Check your API key in `.env`
 - Verify internet connection
-- Test API: `curl "http://api.weatherapi.com/v1/current.json?key=YOUR_KEY&q=46268"`
+- Test API: `curl "http://api.weatherapi.com/v1/current.json?key=YOUR_KEY&q=YOUR_ZIP"`
 
 ### "Port 3000 already in use"
 - Change PORT in `.env` to 3001 or another port
